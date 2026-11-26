@@ -15,6 +15,7 @@ The application includes different payment methods to demonstrate how users coul
 - HTML5 – Structure of the website
 - CSS3 – Styling and design
 - JavaScript – Functionality and user interactions
+- Fire base - Used for data base
 
 ## Features
 
