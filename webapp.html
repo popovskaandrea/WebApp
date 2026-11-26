@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <title>Fit Box</title>
+
+    <link rel="stylesheet" type="text/css" href="../webapp.css"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+
+    <link rel="manifest" href="../Fitbox/manifest.json">
+
+    <link rel="apple-touch-icon" href="fitbox-logo.png"/>
+    <link rel="icon" type="image/png" href="fitbox-logo.png"/>
+</head>
+
+<body>
+
+<nav>
+    <a href="registration.html"></a>
+    <a href="payment.html"></a>
+</nav>
+<nav class="navbar">
+    <div class="nav-left">
+        <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770153730/Screenshot_2026-02-03_221825_py0ov0.png"
+             alt="Fit Box Logo" class="app-logo">
+    <ul class="nav-links">
+        <li><a href="#Home">Home</a></li>
+        <li><a href="#Trainers">Trainers</a></li>
+        <li><a href="#PriceList">Price List</a></li>
+        <li><a href="#Gym">Gym</a></li>
+        <li><a href="#Contact">Contact</a></li>
+    </ul>
+    </div>
+    <a href="registration.html" id="loginBtn" class="btn">
+    <button class="btn-login">LOG IN</button>
+    </a>
+
+    <div id="userSection" style="display: none;">
+    <a href="registration.html" class="btn">
+        <span id="userNameDisplay" style="margin-right: 10px; font-weight: bold; color: #e8e246;text-shadow:0 0 10px white;cursor:default"></span>
+        <button id="logoutBtn" class="logout-btn"> LOG OUT </button>
+    </a>
+    </div>
+
+</nav>
+
+<section id="Home">
+<header class="main-header">
+    <div class="infinite-slider">
+        <div class="slider-track">
+          <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770392404/1_yjzatb.jpg" alt="Gym 1">
+            <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770392431/landing_page_-_photo_qsnz4c.jpg" alt="Gym 2">
+            <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770392476/10_1_ww6rkx.jpg" alt="Gym 3">
+            <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770392525/DSC09677_y2kwy1.jpg" alt="Gym 4">
+            <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770392460/11_a2wudp.jpg" alt="Gym 5">
+        </div>
+        <div class="hero-overlay">
+            <h1 class="welcome-msg">Hello, Welcome to Fit Box Web App</h1>
+        </div>
+    </div>
+</header>
+</section>
+     <section id="Trainers">
+     <h2 class="section-title">Trainers</h2>
+         <div class="trainers-container">
+      <div class="flip-card">
+             <div class="flip-card-inner">
+                 <div class="flip-card-front">
+                     <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770396156/%D0%98%D0%BB%D0%B8%D1%98%D0%B0_%D0%A1%D0%BF%D0%B0%D1%81%D0%B5%D1%81%D0%BA%D0%B8_xlii69.jpg"
+                      alt="Avatar" style="width:400px;height:300px;border-radius:10px"/>
+                 </div>
+                 <div class="flip-card-back">
+                     <h1> Ilija Spaseski </h1>
+                     <p> Wrestling coach: Working with Kids (3-6 year),<br> Children (6-12 year) and Seniors(14..),
+                         <br> Work with Functional group, <br> Condition and strength coach, <br> ATG coach <br> Personal coach </p>
+                 </div>
+             </div>
+         </div>
+             <div class="flip-card">
+                 <div class="flip-card-inner">
+                     <div class="flip-card-front">
+                         <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770390436/%D0%94%D0%B0%D1%80%D0%BA%D0%BE_%D0%A1%D0%B8%D0%BC%D1%98%D0%B0%D0%BD%D0%BE%D1%81%D0%BA%D0%B8_s185pz.jpg"
+                              alt="Avatar" style="width:400px;height:300px;border-radius:10px"/>
+                     </div>
+                     <div class="flip-card-back">
+                         <h1> Darko Simjanoski </h1>
+                         <p> ATG coach, <br> Personal coach, <br> Condition and strength coach, <br>
+                         Wrestling coach: Working with kids group (3-6 years), children group (6-12years) and senior group(14+),
+                         <br> Work with Functional group </p>
+                     </div>
+                 </div>
+             </div>
+             <div class="flip-card">
+                 <div class="flip-card-inner">
+                     <div class="flip-card-front">
+                         <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770396156/%D0%94%D0%B5%D0%BD%D0%B8%D1%81_%D0%9A%D1%80%D0%B8%D1%81%D1%82%D0%BE_wffpht.jpg"
+                              alt="Avatar" style="width:400px;height:300px;border-radius:10px"/>
+                     </div>
+                     <div class="flip-card-back">
+                         <h1> Denis Kristo </h1>
+                         <p> ATG coach, <br> Personal coach, <br> Work with Functional group </p>
+                     </div>
+                 </div>
+             </div>
+
+             <div class="flip-card">
+                 <div class="flip-card-inner">
+                     <div class="flip-card-front">
+                         <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770396153/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0_%D0%91%D0%BE%D1%88%D0%B0%D0%BB%D0%B5%D1%81%D0%BA%D0%B8_tysctv.jpg"
+                                      alt="Avatar" style="width:400px;height:300px;border-radius:10px"/>
+                     </div>
+                     <div class="flip-card-back">
+                         <h1> Nikola Bosaleski </h1>
+                         <p> ATG coach, <br> Personal coach, <br> Stretching exercises </p>
+                     </div>
+                 </div>
+             </div>
+             <div class="flip-card">
+                 <div class="flip-card-inner">
+                     <div class="flip-card-front">
+                         <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770396162/%D0%90%D0%BD%D0%B3%D0%B5%D0%BB%D0%B8%D0%BD%D0%B0_%D0%A8%D1%83%D0%BB%D0%B5%D1%81%D0%BA%D0%B0_jv3n37.jpg"
+                                      alt="Avatar" style="width:400px;height:300px;border-radius:10px"/>
+                     </div>
+                     <div class="flip-card-back">
+                         <h1>Angelina Shuleska</h1>
+                         <p> ATG coach, <br> Work with Functional group </p>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </section>
+
+<section id="PriceList" >
+    <h2 class="section-title">Price List</h2>
+    <div class="glass-container">
+        <div class="glass-card">
+            <h3>FIT BOX - GYM</h3>
+            <div class="price-item"><span>Дневна карта/</span> <span>250 ден.</span></div>
+            <div class="price-item"><span>Месечна (Мажи)</span> <span>1.800 ден.</span></div>
+            <div class="price-item"><span>Месечна (Жени)</span> <span>1.600 ден.</span></div>
+            <hr>
+            <h4>Пакети (Мажи / Жени)</h4>
+            <div class="price-item"><span>3 Месеци</span> <span>4.800 / 4.300 ден.</span></div>
+            <div class="price-item"><span>1 година</span> <span>17.300 / 15.000 ден.</span></div>
+            <button class="btn-details"
+                    onclick="const m = document.getElementById('priceModal');
+                 m.style.display='block';
+                 document.getElementById('imgFull').src='https://res.cloudinary.com/dqwkewqb8/image/upload/v1770566089/fitbox_dzw95r.jpg';">
+                Сите цени
+            </button>
+        </div>
+
+        <div class="glass-card">
+            <h3>FIT BOX - WRESTLING</h3>
+            <div class="price-item"><span>Месечна (Деца)</span> <span>1.500 - 1.800 ден.</span></div>
+            <div class="price-item"><span>Месечна (Возрасни - 3 пати)</span> <span>1.500 ден.</span></div>
+            <div class="price-item"><span>Месечна (Возрасни - 5 пати)</span> <span>2.000 ден.</span></div>
+            <hr>
+            <h4>Пакети Возрасни</h4>
+            <div class="price-item"><span>6 Месеци</span> <span>7.600 - 10.200 ден.</span></div>
+            <div class="price-item"><span>1 година</span> <span>15.000 - 16.000 ден.</span></div>
+            <button class="btn-details"
+                    onclick="const m = document.getElementById('priceModal');
+                 m.style.display='block';
+                 document.getElementById('imgFull').src='https://res.cloudinary.com/dqwkewqb8/image/upload/v1770566077/bkazder_e0a97c.jpg';">
+                Сите цени
+            </button>
+        </div>
+    </div>
+</section>
+
+<section id="Gym">
+    <h2 class="section-title">Gym</h2>
+    <div class="gym-box-container">
+
+        <div class="program-card">
+            <div id="paymentArea1" class="blur-layer">
+                <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770153730/Screenshot_2026-02-03_221825_py0ov0.png" alt="program">
+                <div class="lock-overlay">
+                    <span class="lock-text">
+                <h3> ZERO </h3>
+                <p>  Beginners and people with little physical activity. </p>
+                    </span>
+                    <button id="buyBtn1" class="btn-details">Buy program</button>
+            </div>
+            </div>
+
+            <div id="trainingContent1" class="unlocked-card" style="display: none">
+                <div class="unlocked-overlay">
+                    <h3> &#9989;UNLOCKED! </h3>
+                    <p> Click below to see your training plan: </p>
+                    <button class="btn-details"
+                    onclick="openProgram(['https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825149/atg-zero1_oswodp.png'])">
+                        View training plan
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+       <div class="program-card">
+           <div id="paymentArea2" class="blur-layer">
+               <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770153730/Screenshot_2026-02-03_221825_py0ov0.png" alt="program"/>
+               <div class="lock-overlay">
+                   <span class="lock-text">
+                       <h3>  BASIC</h3>
+                       <p> People who are in initial phase of starting with training and build mobility and strength.</p>
+                   </span>
+                  <button id="buyBtn2" class="btn-details">Buy program</button>
+               </div>
+           </div>
+
+           <div id="trainingContent2" class="unlocked-card" style="display: none;">
+               <div class="unlocked-overlay">
+               <h3> &#9989;UNLOCKED!</h3>
+               <p>Click below to see your training plan:</p>
+               <button class="btn-details"
+                       onclick="openProgram(['https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825130/atg-basic1_lkslak.png',
+                   'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825130/atg-basic2_gndpyi.png',
+                   'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825130/atg-basic3_obvtyy.png'])">
+                   View training plan
+               </button>
+              </div>
+           </div>
+       </div>
+
+
+        <div class="program-card">
+            <div id="paymentArea3" class="blur-layer">
+                <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770153730/Screenshot_2026-02-03_221825_py0ov0.png" alt="program">
+                <div class="lock-overlay">
+                    <span class="lock-text">
+                        <h3>  BOOSTER </h3>
+                        <p>  Muscular gradation prevention of injuries mobility and agility.</p>
+                        </span>
+                    <button id="buyBtn3" class="btn-details">Buy program</button>
+                </div>
+            </div>
+
+            <div id="trainingContent3" class="unlocked-card" style="display: none">
+                <div class="unlocked-overlay">
+                    <h3> &#9989;UNLOCKED!</h3>
+                    <p>Click below to see your training plan:</p>
+                 <button class="btn-details"
+                    onclick="openProgram(['https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825131/atg-booster1_yslsfl.png',
+                                'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825130/atg-booster2_a2aitd.png',
+                                'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825131/atg-booster3_ynfbzy.png'])">
+                       View training plan
+                </button>
+            </div>
+            </div>
+        </div>
+
+        <div class="program-card">
+            <div id="paymentArea4" class="blur-layer">
+                <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770153730/Screenshot_2026-02-03_221825_py0ov0.png" alt="program">
+                <div class="lock-overlay">
+                    <span class="lock-text">
+                        <h3> CAPACITY </h3>
+                        <p> Strength and stability program. </p>
+                    </span>
+                    <button id="buyBtn4" class="btn-details">Buy program</button>
+                </div>
+            </div>
+
+            <div id="trainingContent4" class="unlocked-card" style="display: none">
+                <div class="unlocked-overlay">
+                    <h3> &#9989;UNLOCKED!!</h3>
+                    <p>Click below to see your training plan:</p>
+                    <button class="btn-details"
+                            onclick="openProgram(['https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825131/atg-capacity1_bsdqnb.png',
+                    'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825131/atg-capacity2_noxjsa.png',
+                    'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825131/atg-capacity3_wuatqz.png'])">
+                        View training plan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="program-card">
+            <div id="paymentArea5" class="blur-layer">
+                <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770153730/Screenshot_2026-02-03_221825_py0ov0.png" alt="program">
+                <div class="lock-overlay">
+                    <span class="lock-text">
+                        <h3> LONGEVITY</h3>
+                        <p>  Building flexibility and mobility endurance.  </p>
+                    </span>
+                    <button id="buyBtn5" class="btn-details">Buy program</button>
+                </div>
+            </div>
+
+            <div id="trainingContent5" class="unlocked-card" style="display: none">
+                <div class="unlocked-overlay">
+                    <h3> &#9989;UNLOCKED! </h3>
+                    <p>Click below to see your training plan:</p>
+                    <button class="btn-details"
+                            onclick="openProgram(['https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825132/atg-longevity1_pka1rg.png',
+                            'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825139/atg-longevity2_fttt6r.png',
+                            'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825139/atg-longevity3_scklhq.png'])">
+                        View training plan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="program-card">
+            <div id="paymentArea6" class="blur-layer">
+                <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770153730/Screenshot_2026-02-03_221825_py0ov0.png" alt="program">
+                <div class="lock-overlay">
+                    <span class="lock-text">
+                        <h3>  MUSCLE </h3>
+                        <p>  Muscular growth strength and mobility.</p>
+                    </span>
+                    <button id="buyBtn6" class="btn-details">Buy program</button>
+                </div>
+            </div>
+
+            <div id="trainingContent6" class="unlocked-card" style="display: none">
+                <div class="unlocked-overlay">
+                    <h3> &#9989;UNLOCKED!</h3>
+                    <p>Click below to see your training plan:</p>
+                    <button class="btn-details"
+                            onclick="openProgram(['https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825139/atg-muscle1_wplwsl.png',
+                    'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825140/atg-muscle2_xnaftm.png',
+                    'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825140/atg-muscle3_clh58i.png',
+                    'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825144/atg-muslce4_k0yzal.png',
+                    'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825140/atg-muscle5_fsicbc.png'])">
+                        View training plan
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="program-card">
+            <div id="paymentArea7" class="blur-layer">
+                <img src="https://res.cloudinary.com/dqwkewqb8/image/upload/v1770153730/Screenshot_2026-02-03_221825_py0ov0.png" alt="program">
+                <div class="lock-overlay">
+                    <span class="lock-text">
+                        <h3>  HYBRID</h3>
+                        <p>  Strength and strength endurance. </p>
+                    </span>
+                    <button id="buyBtn7" class="btn-details">Buy program</button>
+                </div>
+            </div>
+
+            <div id="trainingContent7" class="unlocked-card" style="display: none">
+                <div class="unlocked-overlay">
+                    <h3> &#9989;UNLOCKED! </h3>
+                    <p>Click below to see your training plan:</p>
+                    <button class="btn-details"
+                            onclick="openProgram(['https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825144/atg-workout1_kgphfj.png',
+                    'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825144/atg-workout2_x01pqo.png',
+                    'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825144/atg-workout3_yrv5p7.png',
+                    'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825145/atg-workout4_oatyph.png',
+                    'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825146/atg-workout5_csxq6x.png',
+                    'https://res.cloudinary.com/dqwkewqb8/image/upload/v1770825148/atg-workout6_ihoop4.png'])">
+                        View training plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="Contact">
+    <footer class="main-footer">
+        <div class="contact-box">
+            <div class="contact-item">
+                <p> Contact Info: </p>
+                <i class="fab fa-instagram"></i>
+                <span>Instagram: <a href="https://instagram.com/fitboxmk" target="_blank">Fit Box </a></span>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-facebook"></i>
+                <span>Facebook: <a href="https://www.facebook.com/profile.php?id=61572469977181">Fit Box</a></span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>Phone: <a href="tel:076601501">076/601-501</a></span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-location-dot"></i>
+                <span>Location: Egejska bb, Ohrid</span>
+            </div>
+
+            <p class="working-hours">
+                <i class="far fa-clock"></i>
+                <strong>Работно време:</strong> Пон-Пет: 06:30 - 22:00 | Сабота: 08:00 - 22:00 | Недела: 10:00 - 22:00
+            </p>
+        </div>
+        <div class="footer-content">
+            <p class="creator">Created with ❤️ by <a href="mailto:andreapopovska77@gmail.com"> Andrea Popovska </a> </p>
+        </div>
+    </footer>
+</section>
+
+<script src="../web.js"></script>
+<script type="module" src="../script2.js"></script>
+
+</body>
+<div id="priceModal" class="modal">
+    <span class="close-btn" onclick="document.getElementById('priceModal').style.display='none'">&times;</span>
+    <img src="" class="modal-content" id="imgFull" alt="price list">
+</div>
+<div id="gymModal" class="modal">
+    <span class="close-btn" onclick="document.getElementById('gymModal').style.display='none'">&times;</span>
+    <a class="prev" onclick="changeImage(-1)">&#10094;</a>
+    <a class="next" onclick="changeImage(1)">&#10095;</a>
+    <img src="" class="modal-content" id="FullImage" alt="gym image">
+
+</div>
+</html>

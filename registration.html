@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name ="viewport" content="width=device-width , initial-scale=1.0">
+    <title>Form Slide: Login/SingUp</title>
+    <link rel="stylesheet" type="text/css" href="../style.css"/>
+</head>
+<body>
+<div class="container">
+    <div class="form-box login">
+        <form id="loginForm">
+            <h1> Login </h1>
+            <div class="input-box">
+                <input type="email" id="loginEmail" placeholder="Email" required />
+            </div>
+            <div class="input-box">
+                <input type="password" id="loginPassword" placeholder="Password" required />
+            </div>
+            <div class="forgot-link">
+                <a href="#" id="forgotPassword">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn">Login</button>
+        </form>
+    </div>
+
+    <div class="form-box register">
+        <div class="register-box">
+            <form id="registerForm">
+                <h1> Register </h1>
+                <div class="input-box">
+                    <input type="text"  id="regFirstName" placeholder="First Name" required />
+                </div>
+                <div class="input-box">
+                    <input type="text" id="regLastName" placeholder="Last Name" required />
+                </div>
+                <div class="input-box">
+                    <input type="email" id="regEmail" placeholder="Email" required />
+                </div>
+                <div class="input-box">
+                    <input type="password" id="regPassword" placeholder="Password" required />
+                </div>
+                <button type="submit" class="btn">Register</button>
+            </form>
+        </div>
+    </div>
+    <div class="toggle-box">
+        <div class="toggle-panel toggle-left">
+            <h1>Hello, Welcome</h1>
+            <p> Don't have an account? </p>
+            <button class="btn">Register</button>
+        </div>
+        <div class="toggle-panel toggle-right">
+            <h1> Welcome Back! </h1>
+            <p> Already have an account> </p>
+            <button class="btn login-btn">Login</button>
+        </div>
+    </div>
+</div>
+<script src="../script.js"></script>
+<script type="module" src="../script2.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout</title>
+    <link rel="stylesheet" href="../payment.css">
+</head>
+<body>
+<div class="checkout-wrapper">
+    <div class="card-container">
+        <h2>Secure Payment</h2>
+        <p class="summary">You are purchasing: <span id="programName">Program</span></p>
+
+        <form id="paymentForm">
+            <div class="input-group">
+                <label>Cardholder Name</label>
+                <input type="text" id="name" placeholder="John Doe" required>
+            </div>
+
+            <div class="input-group">
+                <label>Card Number</label>
+                <input type="text" id="cardNumber" placeholder="xxxx xxxx xxxx xxxx" maxlength="19" required>
+            </div>
+
+            <div class="row">
+                <div class="input-group half">
+                    <label>Expiration</label>
+                    <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="input-group half">
+                    <label>CVV</label>
+                    <input type="password" id="cvv" placeholder="***" maxlength="3" required>
+                </div>
+            </div>
+
+            <button type="submit" id="payBtn">Pay Now - €19.99</button>
+        </form>
+
+        <div id="loading" style="display:none;">
+            <div class="spinner"></div>
+            <p>Contacting bank...</p>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="../payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    text-decoration: none;
+    list-style: none;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #222; /* Малку потемна позадина за контраст */
+    overflow-x: hidden;
+}
+
+.container {
+    position: relative;
+    width: 850px;
+    height: 550px;
+    background-image: url("https://res.cloudinary.com/dqwkewqb8/image/upload/v1770153730/Screenshot_2026-02-03_221825_py0ov0.png");
+    background-size:auto;
+    background-position:center;
+    margin: 20px;
+    border-radius: 30px;
+    box-shadow: 0 0 30px #000;
+    overflow: hidden;
+}
+
+/* Формите */
+.form-box {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: #464646; /* Позадина на формата */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding: 40px;
+    z-index: 1;
+    transition: transform 1.3s ease-in-out, opacity 1.2s ease-in-out;
+}
+
+/* Специфично за Login */
+.form-box.login {
+    opacity: 1;
+    z-index: 2;
+}
+
+/* Специфично за Register */
+.form-box.register {
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+}
+
+/* Движење кога е ACTIVE */
+.container.active .form-box.login {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.container.active .form-box.register {
+    transform: translateX(-100%);
+    opacity: 1;
+    z-index: 2;
+    pointer-events: auto;
+}
+
+/* Инпути и копчиња */
+.input-box {
+    position: relative;
+    margin: 20px 0;
+}
+
+.forgot-link{
+    margin: 15px;
+    color: white;
+}
+.forgot-link a {
+    font-size: 14px;
+    color: white;
+}
+#forgotPassword {
+    color: #e8d74c; /* Твојата фитнес боја */
+    font-size: 0.8rem;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+#forgotPassword:hover {
+    text-decoration: underline;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 13px 20px;
+    background: #eee;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.btn {
+    width: 100%;
+    height: 48px;
+    background: #e8d432;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: black;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* Toggle Box (Црниот дел што се шета) */
+.toggle-box {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Да не пречи на кликање */
+}
+
+.toggle-box::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: #323232;
+    z-index: 5;
+    transition: transform 0.6s ease-in-out;
+}
+
+.container.active .toggle-box::before {
+    transform: translateX(100%);
+}
+
+/* Панели со текст */
+.toggle-panel {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: 0.6s ease-in-out;
+    pointer-events: auto;
+}
+
+.toggle-left {
+    left: 0;
+    transform: translateX(0);
+}
+
+.container.active .toggle-left {
+    transform: translateX(-100%);
+    opacity: 0;
+}
+
+.toggle-right {
+    right: 0;
+    transform: translateX(100%);
+    opacity: 0;
+}
+
+.container.active .toggle-right {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.toggle-panel .btn {
+    width: 160px;
+    background: #e8d432;
+    border: 2px;
+
+}
+
+
+/* ... твојот претходен код завршува тука ... */
+
+.toggle-panel .btn {
+    width: 160px;
+    background: #e8d432;
+    border: 2px;
+}
+
+/* --- ОД ТУКА ПОЧНУВА НОВИОТ RESPONSIVE КОД --- */
+@media screen and (max-width: 768px) {
+    .container {
+        width: 100%;
+        height: 650px;
+        margin: 10px;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-box {
+        width: 100%;
+        height: 75%;
+        bottom: 0;
+        top: auto;
+        padding: 30px;
+        position: absolute;
+    }
+    .register-box {
+        position: relative;
+        margin-top: 0;
+        top: 0;
+        width: 100%;
+        height: 75%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Анимација горе-долу */
+    .container.active .form-box.login {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    .container.active .form-box.register {
+        transform: translateY(0%);
+        opacity: 2;
+    }
+
+    .toggle-box::before {
+        width: 100%;
+        height: 25%;
+        left: 0;
+        top: 0;
+    }
+
+    .container.active .toggle-box::before {
+        transform: translateY(300%);
+    }
+
+    .toggle-panel {
+        width: 100%;
+        height: 25%;
+    }
+
+    .toggle-left { top: 0; left: 0; }
+    .toggle-right { bottom: 0; right: 0; top: auto; transform: translateY(100%); }
+
+    .container.active .toggle-right { transform: translateY(0); }
+
+    .toggle-panel p { display: none; } /* Ова заштедува многу простор */
+}
+
+.active{
+    background: #4aeec8;
+}
+
+
+/* Специфично за многу мали екрани */
+@media screen and (max-width: 480px) {
+    .container {
+        height: 600px;
+    }
+    .form-box h1 {
+        font-size: 22px;
+    }
+}

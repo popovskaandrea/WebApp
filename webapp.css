@@ -1,0 +1,675 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Times New Roman", sans-serif;
+    text-decoration: none;
+    list-style: none;
+}
+
+body {
+    background-color: #121212; /* Темна позадина */
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    overflow-x:hidden;
+
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Ова го турка копчето скроз десно */
+    align-items: center;
+    padding: 10px 5%;
+
+}
+.user-info {
+    margin-left: auto; /* Ова ги турка Името и Logout скроз десно */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ДОЛЕН ДЕЛ: Навигација */
+.main-nav {
+    display: flex;
+    gap: 20px; /* Размак меѓу Програми, Плаќање итн. */
+}
+
+.btn-login {
+
+    background-color: #e8e246; /* Жолтата боја на Fit Box */
+    color: black;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.btn-login:hover {
+    transform: scale(1.05); /* Мал ефект кога ќе го допреш */
+}
+
+.logout-btn {
+    background-color: #d8a125 !important;
+    color: black;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.logout-btn:hover {
+    transform: scale(1.05);
+}
+
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #bbb;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    /* Растојание меѓу логото и линковите */
+}
+
+.app-logo {
+    height: 60px; /* Намести ја висината за да одговара на навигацијата */
+    width: auto;
+}
+
+.section-title{
+    margin:20px;
+
+}
+html {
+    scroll-behavior:smooth;
+}
+
+.trainers-container {
+    display: flex;
+    flex-wrap: wrap; /* За да одат во нов ред на мобилен */
+    gap: 20px;
+    padding: 10px;
+    justify-content: center;
+}
+
+.flip-card {
+    margin: 15px;
+    display: inline-block;
+    background-color: transparent;
+    width: 400px;
+    height: 300px;
+    perspective: 1000px; /* Ова прави да изгледа 3D кога се врти */
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    /* ТРАНЗИЦИЈА: трае 0.6 секунди и е мазна */
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+/* Кога ќе поминеш со глувче (Hover) */
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg); /* Се ротира за 180 степени по Y оската */
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Ја крие задната страна додека не се сврти */
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Предна страна - Glassmorphism */
+.flip-card-front {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    color: white;
+}
+
+/* Задна страна - Жолта (акцент боја) */
+.flip-card-back {
+    background-color: #f1c40f;
+    color: black;
+    transform: rotateY(180deg); /* Оваа страна е веќе свртена на почеток */
+}
+
+.hero-slider {
+    width: 100%;
+    height: 20%; /* Зафаќа 60% од висината на екранот */
+    overflow: hidden;
+    position: relative;
+}
+.infinite-slider {
+    width: 100%;
+    height: 500px; /* Висина по желба */
+    overflow: hidden;
+    position: relative;
+
+}
+
+.slider-track {
+    display: flex;
+    width: calc(100% * 8); /* Ширина на слика * број на слики */
+    animation: continuousScroll 15s linear infinite;
+}
+
+.slider-track img {
+    width: 100vw; /* Секоја слика е широка колку целиот екран */
+    height: 500px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* Текстот врз сликите */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Темен слој за текстот да биде читлив */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.welcome-msg {
+    color: white;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+@keyframes continuousScroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); /* Се движи до половина бидејќи втората половина е копија */
+    }
+}
+
+/* Текстот стои над сликите што се вртат */
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    pointer-events: none; /* За да не пречи на кликање */
+}
+/* Текстот да стои врз сликите */
+.welcome-msg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    text-align: center;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Мала позадина за да се чита текстот подобро */
+}
+
+.section-title {
+    text-align: center;
+    color: white;
+
+}
+
+.glass-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 30px;
+    width: 350px;
+    color: white;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    transition: 0.3s;
+}
+
+.glass-card:hover {
+    transform: translateY(-10px);
+    border-color: #f1c40f; /* Жолтата боја на Fit Box */
+}
+
+.glass-card h3 {
+    color: #f1c40f;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.price-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    font-size: 0.95rem;
+}
+
+.price-item span:last-child {
+    font-weight: bold;
+    color: #f1c40f;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin: 20px 0;
+}
+
+.btn-details {
+    width: 100%;
+    padding: 10px;
+    margin-top: 20px;
+    background: #f1c40f;
+    border: 1px solid #f1c40f;
+    color: black;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.btn-details:hover {
+    background: #f1c40f;
+    color: black;
+}
+
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1c40f;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+/* Десктоп верзија (стандардна) */
+.nav-menu {
+    display: flex;
+}
+
+.gym-box-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Контејнерот на картичката */
+.program-card {
+    width: 300px;
+    background: #1a1a1a; /* Темна позадина */
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column; /* Елементите одат еден под друг */
+}
+
+.blur-layer {
+    position: relative;
+    width: 100%;
+    height: 250px; /* Фиксна висина за сликата */
+    overflow: hidden;
+    border-radius: 10px 10px 0 0;
+}
+
+.blur-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(7px); /* Јако заматување */
+}
+
+.lock-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column; /* Едно под друго */
+    justify-content: center; /* Центар вертикално */
+    align-items: center;     /* Центар хоризонтално */
+    text-align: center;      /* Центар на текстот */
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1); /* Лесен филтер */
+}
+
+
+.lock-overlay h3 {
+    color: #000000 !important;
+    font-size: 26px;
+    margin: 0 0 10px 0; /* Малку простор под насловот */
+    font-weight: 900;
+}
+
+.lock-overlay p {
+    color: #000000 !important;
+    font-size: 16px;
+    margin: 0 0 20px 0; /* Простор пред копчето */
+    font-weight: 600;
+}
+
+
+
+/* Стил за самите букви */
+.lock-text {
+    color: #000000; /* Чиста црна боја */
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    align-items: center;
+}
+
+#gymModal[style*="display: block"],
+#gymModal[style*="display: flex"] {
+    display: flex !important;
+}
+#priceModal[style*="display: block"],
+#priceModal[style*="display: flex"] {
+    display: flex !important;
+}
+#imgFull {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    margin: auto;            /* Дополнително центрирање */
+    display: block;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100vw;  /* Целосна ширина на екран */
+    height: 100vh; /* Целосна висина на екран */
+    background-color: rgba(0, 0, 0, 0.9);
+
+    /* Ова гарантира дека сè внатре ќе биде во центар */
+    justify-content: center;
+    align-items: center;
+}
+.modal-body {
+    display: flex !important;      /* Ова мора да е flex */
+    justify-content: center !important; /* Хоризонтално центрирање */
+    align-items: center !important;     /* Вертикално центрирање */
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+.modal-content {
+    margin: auto !important;
+    display: block;
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+
+    width: auto;
+     /* Ја зачувува пропорцијата на сликата */
+    border: 2px solid #f1c40f;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+/* Заеднички стил за двете стрелки */
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%; /* На средина на висината */
+    width: auto;
+    padding: 16px;
+    margin-top: -22px;
+    color: #f1c40f; /* Твојата жолта боја */
+    font-weight: bold;
+    font-size: 40px;
+    transition: 0.3s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+    text-decoration: none;
+    z-index: 1001; /* Да бидат над сликата */
+}
+
+/* Позиција за десната стрелка */
+.next {
+    right: 20px;
+    border-radius: 3px 0 0 3px;
+}
+
+/* Позиција за левата стрелка */
+.prev {
+    left: 20px;
+}
+
+/* Ефект кога ќе поминеш со маусот */
+.prev:hover, .next:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.contact-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    align-items: flex-start;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+/* Основен стил за линковите */
+.contact-box a {
+    color: white; /* Овде стави ја бојата што ја сакаш (на пр. бела) */
+    text-decoration: underline; /* Ова ја трга подвлечената линија */
+    transition: 0.3s;
+}
+
+/* Ова го спречува линкот да стане виолетов откако ќе се кликне */
+.contact-box a:visited {
+    color: white;
+}
+
+/* Боја кога ќе поминеш со маусот (Hover) */
+.contact-box a:hover {
+    color: #f1c40f; /* Твојата жолта боја за акцент */
+    text-decoration: underline; /* Опционално: да се подвлече само на hover */
+}
+.footer-content {
+    text-align: center;
+    padding: 20px;
+    background: #111; /* Темна позадина */
+    color: #555; /* Сива боја за да не „боде“ очи */
+    font-size: 14px;
+}
+
+.creator a {
+    color: white;
+    text-decoration: underline;
+    transition: 0.3s;
+}
+.creator a:hover {
+    color: #f1c40f;
+
+}
+
+.unlocked-card {
+    width: 100%;
+    height: 250px; /* Прилагоди ја висината според твоите картички */
+    text-align: center;
+    flex-direction: column;
+    background-image: url('https://res.cloudinary.com/dqwkewqb8/image/upload/v1771967288/Screenshot_2026-02-03_221846_h4aiso.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.unlocked-overlay {
+    background: rgba(0, 0, 0, 0.4); /* Ова додава темен слој за текстот да се гледа подобро */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.unlocked-overlay h3 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+/* --- MEDIA QUERIES ЗА МОБИЛЕН И ТАБЛЕТ --- */
+@media screen and (max-width: 768px) {
+
+    /* 1. Навигација - Ги подредуваме логото и копчето да не се гужваат */
+    .navbar {
+        padding: 10px 0;
+    }
+    .nav-links {
+        display: flex;
+        flex-direction: row;
+        font-size: 3px;
+        gap: 5px
+
+    }
+    .app-logo {
+        height: 50px;
+    }
+
+    /* 2. Hero Slider - Го намалуваме текстот за да собере на мал екран */
+    .welcome-msg {
+        font-size: 1.5rem !important;
+        padding: 10px;
+    }
+    .slider-track img, .infinite-slider {
+        height: 350px; /* Помала висина на сликите за мобилен */
+    }
+
+    /* 3. Тренери (Flip Cards) - Многу важно: ги правиме потесни */
+    .flip-card {
+        width: 90vw; /* Зафаќа 90% од ширината на телефонот */
+        height: 250px;
+        margin: 10px auto;
+    }
+
+    /* 4. Ценовник (Glass Cards) */
+    .glass-card {
+        width: 90% !important;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* 5. Gym Box Картички */
+    .program-card {
+        width: 90% !important;
+        margin: 10px auto;
+    }
+    .blur-layer {
+        height: 200px; /* Малку пониска слика за да се гледа копчето веднаш */
+    }
+
+    /* 6. Модал (Pop-up) - Сликата и стрелките */
+    .modal-content {
+        max-width: 95% !important;
+        max-height: 70vh !important;
+    }
+    .prev, .next {
+        font-size: 30px;
+        padding: 10px;
+        background-color: rgba(0, 0, 0, 0.4); /* Додаваме позадина за да се гледаат над сликата */
+        border-radius: 50%;
+    }
+    .next { right: 5px; }
+    .prev { left: 5px; }
+    .close-btn {
+        top: 10px;
+        right: 20px;
+        font-size: 35px;
+    }
+
+    /* 7. Контакт / Footer */
+    .contact-box {
+        text-align: center;
+        align-items: center; /* Центрирај сè во footer-от за мобилен */
+    }
+    .contact-item {
+        flex-direction: column; /* Иконата над текстот за повеќе место */
+        gap: 5px;
+        margin-bottom: 15px;
+    }
+    .navbar {
+        flex-direction: row; /* На лаптоп: врати ги во една линија */
+        justify-content: space-between;
+    }
+
+    .user-info {
+        width: auto;
+        gap: 20px;
+
+    }
+}
+
+
+
+/* Дополнително за многу мали телефони */
+@media screen and (max-width: 480px) {
+    .welcome-msg {
+        font-size: 1.2rem !important;
+    }
+    .btn-login {
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+}
+
+
+
+
+
+
